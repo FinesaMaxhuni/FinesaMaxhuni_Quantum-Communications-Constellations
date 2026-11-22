@@ -1,0 +1,14 @@
+name: spoc2-constellations
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11.18
+  - pykep=2.6.4
+  - pygmo=2.20.0
+  - numpy=2.3.5
+  - scipy=1.17.1
+  - matplotlib=3.11.2
+  - seaborn=0.13.2
+  - sgp4=2.26
+  - networkx=3.6.1
