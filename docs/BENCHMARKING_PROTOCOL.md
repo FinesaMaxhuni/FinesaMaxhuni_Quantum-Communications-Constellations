@@ -174,14 +174,77 @@ least:
     seed index are *actually coupled* through a shared source of
     randomness by design (e.g. an identical initial population or
     identical random draw sequence at some shared stage) — **reusing the
-    same seed integer alone does not establish this coupling**, since
-    Random Search and NSGA-II consume their RNG streams completely
-    differently. Do not run or report a paired test unless such coupling
-    has been deliberately engineered and documented.
+    same seed integer alone does not establish this coupling**. Do not run
+    or report a paired test unless such coupling has been verified and
+    documented. **For the Random Search vs NSGA-II comparison this
+    coupling has now been verified — see Section 11.1.**
   - State the chosen test, its assumptions, and the resulting p-value (or
     confidence interval) explicitly whenever a comparative claim ("NSGA-II
     outperforms Random Search") is made. Do not report a difference in
     sample means alone as a significance claim.
+  - **Report every test performed, not the most favourable one.** Where
+    several tests of the same hypothesis are reported, say which one was
+    the pre-specified primary analysis and which are sensitivity checks
+    (see Section 11.2).
+
+### 11.1 Verified common-random-numbers coupling (Random Search vs NSGA-II)
+
+Both `experiments/baseline.py` and `experiments/nsga2_baseline.py` build
+their first individuals the same way: `np.random.default_rng(seed)` feeding
+`optimizer.initialization.random_chromosome` with the official bounds.
+Because NSGA-II draws its entire initial population before consuming RNG
+for anything else, **NSGA-II's initial population of 30 is byte-identical
+to Random Search's first 30 sampled chromosomes for the same seed**.
+
+This was verified directly against the stored per-evaluation histories, not
+assumed: for every one of seeds 1-10, all 30 of the leading chromosomes
+match (30/30 x 10 seeds). The two runs therefore share **30 of their 150
+evaluations** by construction, and diverge only from evaluation 31 onward,
+where Random Search continues sampling independently while NSGA-II begins
+evolving.
+
+Consequences for analysis:
+
+1. **A paired test is appropriate here**, and the condition in Section 11
+   is satisfied — the coupling is real, structural and verified, not
+   merely a shared seed integer. Pairing by seed removes the variance
+   contributed by the shared starting sample, which is why the paired
+   analysis is the more sensitive one.
+2. **The two samples are not fully independent**, so the unpaired tests
+   are conservative here rather than exact; their independence assumption
+   is violated in the direction of under-stating the effect.
+3. **Report both.** The paired test is the pre-specified primary analysis
+   for this comparison; the unpaired tests are reported as sensitivity
+   checks, so the conclusion is not an artifact of the pairing choice.
+4. This coupling is a property of how the two runners are written, not a
+   deliberate experimental design choice. **Any future algorithm added to
+   this comparison must have its coupling re-verified**, not assumed: an
+   algorithm that consumes RNG differently before building its initial
+   population (e.g. one that samples a larger pool and filters it) will
+   not share Random Search's leading draws, and the paired test would then
+   be invalid for it.
+
+The framing this supports is precise: the comparison answers *"given the
+same first 30 random samples, is it better to draw 120 more random samples
+or to evolve 120 offspring?"* — not *"are these two algorithms different
+when started independently?"*.
+
+### 11.2 Multiple comparisons — MANDATORY to state
+
+When more than one p-value is reported from the same experiment, state
+explicitly whether a multiplicity correction was applied and what the
+conclusion is with and without it.
+
+- Several tests of the **same** hypothesis (e.g. paired t, Wilcoxon,
+  Welch, Mann-Whitney all testing the Hypervolume difference) are not a
+  family of independent comparisons; they are alternative analyses of one
+  question. The protection against test-shopping is to **report all of
+  them**, which this protocol requires, plus naming the primary analysis
+  in advance.
+- Tests of **distinct** hypotheses (e.g. Hypervolume and feasibility rate)
+  do form a family. Where a family-wise claim is made, report a
+  Holm-Bonferroni adjustment across all reported p-values and state which
+  results survive it.
 
 ## 12. Submission procedure (≤100 decision vectors) — MANDATORY if a submission-equivalent artifact is produced
 
@@ -238,6 +301,8 @@ reported:
 |---|---|
 | Sections 1-9, 11 (evaluator, bounds, feasibility, budget, seeds, reference point, runtime convention, archive, storage, statistics choice) | Already practiced for Random Search, now written down explicitly here |
 | Section 10 (convergence tracking) | Already demonstrated and re-verified for Random Search |
-| Section 12 (submission downselection) | Specified, **not yet implemented or tested** (not yet needed) |
-| Section 13 (three HV quantities) | Already computed and distinguished for Random Search; NSGA-II will need the same three reported, clearly labeled |
-| An actual statistical comparison between two algorithms | **Not yet possible** — only one algorithm's (Random Search's) results exist so far; Section 11's test choice is specified for when a second algorithm's results exist |
+| Section 11.1 (common-random-numbers coupling) | **Verified** for Random Search vs NSGA-II (30/30 leading chromosomes identical, all 10 seeds); must be re-verified for any future algorithm |
+| Section 11.2 (multiple comparisons) | Applied to the Random Search vs NSGA-II comparison; see `docs/NSGA2_RESULTS.md` |
+| Section 12 (submission downselection) | Specified, **still not implemented or tested** — no archive produced so far exceeds 100 entries (largest pooled front: 43) |
+| Section 13 (three HV quantities) | Computed and distinguished for both algorithms; see `docs/NSGA2_RESULTS.md` Section 5 |
+| An actual statistical comparison between two algorithms | **Done** — Random Search vs NSGA-II at an identical 150-evaluation budget over 10 seeds each, reported in `docs/NSGA2_RESULTS.md` Section 4 |
