@@ -20,3 +20,12 @@ Thumbs.db
 
 # Experiment outputs
 *.log
+# Local agent/IDE state
+.claude/
+
+# Local archive of superseded experimental documents (kept locally, not published)
+docs_archive/
+
+# Scratch
+*.tmp
+scratchpad/
