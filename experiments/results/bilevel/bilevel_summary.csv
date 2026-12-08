@@ -1,0 +1,4 @@
+seed,tag,grid,n_exact,n_outer,n_inner_fast,n_inner_exact,n_official,n_feasible,n_infeasible,n_accepted,archive_size,surrogate_hv,best_f1,best_f2,elapsed_seconds,archive_path
+13,bilevel,6,3,1012,36180,9318,0,1004,1,161,142,0.6272363197,0.7217025161,0.0002719526,1130.16,experiments/results/bilevel\bilevel_seed13_20261208T201336_archive.csv
+11,bilevel,6,3,992,35568,9054,0,989,0,169,143,0.6279114445,0.7217025161,0.0004678071,1130.34,experiments/results/bilevel\bilevel_seed11_20261208T201336_archive.csv
+12,bilevel,6,3,1008,36000,9336,0,1004,0,157,145,0.6259538782,0.7217025161,0.0002832641,1130.59,experiments/results/bilevel\bilevel_seed12_20261208T201336_archive.csv

@@ -1,0 +1,4 @@
+seed,tag,grid,n_exact,n_outer,n_screened,n_phase_solved,n_inner_fast,n_inner_exact,n_official,n_feasible,n_infeasible,n_accepted,archive_size,surrogate_hv,best_f1,best_f2,elapsed_seconds,archive_path
+12,screened,6,3,2249,2149,621,25920,8628,0,2852,0,278,257,0.6293317782,0.7217025161,0.0003648515,880.30,experiments/results/bilevel2\screened_seed12_20261208T204101_archive.csv
+11,screened,6,3,2146,2046,614,25686,8464,0,2749,0,264,242,0.6296672948,0.7217025161,0.0002802024,880.61,experiments/results/bilevel2\screened_seed11_20261208T204101_archive.csv
+13,screened,6,3,2157,2057,623,26010,8532,0,2758,0,250,226,0.6295867437,0.7217025161,0.0002615657,880.68,experiments/results/bilevel2\screened_seed13_20261208T204101_archive.csv

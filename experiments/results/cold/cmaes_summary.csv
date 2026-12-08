@@ -1,0 +1,4 @@
+seed,tag,sigma0,niches,niches_improved,screened,phase_solved,inner_fast,inner_exact,archive_size,points_added,surrogate_hv,best_f1,elapsed_seconds,path
+31,cold,0.3,6,0,490,242,6050,1924,6,35,0.3557954759,0.7243919961,459.5,experiments/results/cold\cold_seed31_20261208T220555_archive.csv
+32,cold,0.3,6,0,470,247,6175,1976,4,44,0.3558501594,0.7260428291,463.1,experiments/results/cold\cold_seed32_20261208T220558_archive.csv
+33,cold,0.3,6,0,440,257,6425,2044,5,39,0.3562947803,0.7245332026,472.3,experiments/results/cold\cold_seed33_20261208T220608_archive.csv
