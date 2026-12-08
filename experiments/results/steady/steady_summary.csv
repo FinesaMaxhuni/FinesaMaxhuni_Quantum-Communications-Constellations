@@ -1,0 +1,2 @@
+seed,tag,max_official,n_official,n_surrogate,n_generated,n_gated_out,n_feasible,n_infeasible,n_accepted,archive_size,hypervolume,official_score,best_f1,best_f2,elapsed_seconds,archive_path,history_path
+11,seeded,800,800,3840,3849,3098,800,0,760,179,0.6248388061,-6248.3881,0.7293414777,0.0002700000,2436.17,experiments/results/steady\seeded_seed11_20261208T151153_archive.csv,experiments/results/steady\seeded_seed11_20261208T151153_history.csv

@@ -1,0 +1,4 @@
+seed,tag,max_official,n_official,n_surrogate,n_generated,n_gated_out,n_feasible,n_infeasible,n_accepted,n_confirm_calls,n_confirm_rejected,archive_size,hypervolume,official_score,best_f1,best_f2,elapsed_seconds,archive_path,history_path
+12,deep,1200,686,15000,15011,13221,1870,0,1476,606,0,606,0.6313214066,-6313.2141,0.7257182894,0.0002400000,2585.95,experiments/results/deep\deep_seed12_20261208T155325_archive.csv,experiments/results/deep\deep_seed12_20261208T155325_history.csv
+13,deep,1200,824,15000,15013,13321,1772,0,1425,744,0,744,0.6290083953,-6290.0840,0.7293414777,0.0002448769,2590.72,experiments/results/deep\deep_seed13_20261208T155325_archive.csv,experiments/results/deep\deep_seed13_20261208T155325_history.csv
+11,deep,1200,893,15000,15010,13253,1837,0,1482,813,0,813,0.6294044773,-6294.0448,0.7285791984,0.0002400000,2610.50,experiments/results/deep\deep_seed11_20261208T155325_archive.csv,experiments/results/deep\deep_seed11_20261208T155325_history.csv

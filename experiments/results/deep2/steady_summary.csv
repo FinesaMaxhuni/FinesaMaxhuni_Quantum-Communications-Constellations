@@ -1,0 +1,2 @@
+seed,tag,max_official,n_official,n_surrogate,n_generated,n_gated_out,n_feasible,n_infeasible,n_accepted,n_confirm_calls,n_confirm_rejected,archive_size,hypervolume,official_score,best_f1,best_f2,elapsed_seconds,archive_path,history_path
+21,deep2,1500,221,20000,20003,17802,2199,2,1939,221,0,221,0.6274498460,-6274.4985,0.7334374715,0.0002200000,3407.83,experiments/results/deep2\deep2_seed21_20261208T164635_archive.csv,experiments/results/deep2\deep2_seed21_20261208T164635_history.csv
