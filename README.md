@@ -50,8 +50,13 @@ The central engineering challenges were:
 - **The scoring discards aggressively.** Any solution not dominating the reference point
   `(1.2, 1.4)` contributes nothing at all.
 
-A full statement of the problem is in **[`docs/PROBLEM_DESCRIPTION.md`](docs/PROBLEM_DESCRIPTION.md)**,
-and the complete academic write-up is in **`docs/PROJECT_REPORT.docx`**.
+Three documents carry the detail behind this README:
+
+| Document | Contents |
+|---|---|
+| [`docs/PROBLEM_DESCRIPTION.md`](docs/PROBLEM_DESCRIPTION.md) | The ESA problem itself: system, objectives, constraints, scoring |
+| [`docs/EXPERIMENTAL_RESULTS.md`](docs/EXPERIMENTAL_RESULTS.md) | The full experimental record: per-seed data, statistical tests, configurations, budgets and negative results |
+| `docs/PROJECT_REPORT.docx` | The academic write-up: 12 chapters, 16 figures, 5 tables |
 
 ---
 
@@ -239,6 +244,9 @@ evaluations are never counted as official calls.
 | Best scoring `f₁` / `f₂` | 0.720405 / 0.000318 |
 
 Source: `experiments/results/final8/submission_100pts_20261208T222704.csv`.
+Per-seed data, statistical tests, evaluation budgets and the reconciliation of
+conflicting values across experiment reports are in
+[`docs/EXPERIMENTAL_RESULTS.md`](docs/EXPERIMENTAL_RESULTS.md).
 
 > The Hypervolume measures the area dominated by the 100-solution front relative to the
 > reference point `(1.2, 1.4)`. It is a *local* measurement from this repository's own
@@ -257,7 +265,10 @@ rover set. **1,154 improved**; mean gain among improved **+0.686142**, median +0
 maximum +87.906105. The very large maxima come from configurations whose original rover
 sets left mothership–rover pairs unreachable, incurring the evaluator's fixed penalty.
 Data: [`images/mechanisms/rover_polish_data.csv`](images/mechanisms/rover_polish_data.csv),
-from `experiments/results/polish/polish_detail_20261208T150216.csv`.
+generated from the authoritative 1,225-row run
+`experiments/results/polish/polish_detail_20261208T150216.csv`. A shorter
+duplicate run exists in the same directory and is **not** the source for these
+figures.
 
 ![Surrogate against the official evaluator](images/mechanisms/surrogate_exactness.png)
 
@@ -359,7 +370,10 @@ Quantum-Communications-Constellations/
 ├── tests/                      20 test modules
 ├── utils/                      metrics + figure generators
 ├── images/                     Problem figures, mechanisms, results
-├── docs/                       PROBLEM_DESCRIPTION.md, PROJECT_REPORT.docx, technical notes
+├── docs/
+│   ├── PROBLEM_DESCRIPTION.md  The ESA problem, objectives and scoring
+│   ├── EXPERIMENTAL_RESULTS.md Full experimental record and negative results
+│   └── PROJECT_REPORT.docx     Academic report (12 chapters, 16 figures)
 └── environment.yml
 ```
 
