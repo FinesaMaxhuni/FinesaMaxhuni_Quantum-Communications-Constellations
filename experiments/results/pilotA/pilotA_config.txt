@@ -1,0 +1,26 @@
+Pilot A - variant screening for the Top-3 strategy
+==================================================
+Date launched : 2026-12-08
+Purpose       : screen two new mechanisms before spending a large budget.
+                Selection seeds only; the final benchmark uses seeds 1-8,
+                which are never used for variant selection.
+
+Arms (3, identical NSGA-II core, equal budget):
+  1. nsga2_rover               rover-aware control
+  2. nsga2_rover_strat         + f2-stratified initialization
+  3. nsga2_rover_stratgap      + f2-stratified init + archive-gap targeting
+
+Seeds                 : 11, 12, 13 (paired across arms - common random numbers)
+Evaluator calls / run : 250 (exact: population 25 + 9 generations x 25)
+Total evaluator calls : 2,250
+population_size       : 25
+n_generations         : 9
+gap_injection_rate    : 0.20 (runner default)
+Core GA parameters    : p_crossover 0.9, eta_c 15, eta_m 20,
+                        p_mutation_cont 0.1, p_mutation_int 0.1, p_swap 0.5
+Local search          : DISABLED (three independent experiments found it
+                        underperforms both controls)
+
+Scoring: official combine_scores, reference point [1.2, 1.4], -HV*10000.
+Note: 250 evaluations is NOT comparable with the 150-evaluation F1 ablation.
+Budgets are only ever compared within an experiment.

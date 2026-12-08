@@ -1,0 +1,28 @@
+F1 four-arm ablation - exact configuration
+==========================================
+Date            : 2026-12-07
+Evaluator       : evaluator/constellations_udp.py (UNMODIFIED, md5 049e1baa694b1cf95bd33a6f16516e67)
+Dataset         : data/spoc2/constellations/rovers.txt (UNMODIFIED, md5 ca4f947e08763506872ed67950d9eb9b)
+Environment     : conda env spoc2-constellations, Python 3.11.18, pykep 2.6.4, pygmo 2.20.0
+
+Seeds           : 1..10 (IDENTICAL across all four arms)
+Budget          : 150 evaluator calls per seed (hard cap), per arm
+Population      : 30
+Generations     : 4 offspring generations
+p_crossover     : 0.9      eta_c : 15.0     eta_m : 20.0
+p_mutation_cont : 0.1      p_mutation_int : 0.1     p_swap : 0.5
+Local search    : reserved budget fraction 0.10, interval 1, mode "combined",
+                  step_fraction 0.05  (only in arms where enabled)
+Reference point : [1.2, 1.4] (official, unchanged)   Score: -HV*10000
+
+Arms:
+  nsga2_control : --                              (bit-identical to optimizer.nsga2.run_nsga2)
+  nsga2_rover   : --rover-aware
+  nsga2_ls      : --local-search
+  hybrid_full   : --rover-aware --local-search
+
+Command template (run from the project root):
+  python -m experiments.hybrid_baseline --seed <S> --max-evaluations 150 \
+      --population-size 30 --n-generations 4 [--rover-aware] [--local-search] \
+      --local-search-budget-fraction 0.10 \
+      --output-dir experiments/results/hybrid --save-history

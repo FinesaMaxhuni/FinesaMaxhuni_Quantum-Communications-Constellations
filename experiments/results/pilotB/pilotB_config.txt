@@ -1,0 +1,28 @@
+Pilot B - budget scaling of the selected mechanism
+==================================================
+Date launched : 2026-12-08
+Selected from Pilot A : stratified initialization (nsga2_rover_strat)
+  Chosen on Hypervolume, the scored metric: best arm mean (0.5673647 vs
+  control 0.5635730) and best pooled front (0.5780145 vs 0.5759684).
+  The advantage was NOT statistically significant at n=3 (paired t
+  p=0.4537, 95% CI [-0.0139, +0.0215]); Pilot B exists to test it at a
+  larger budget with the checkpoint curve.
+  Gap targeting was not carried forward: mean HV 0.5633495, i.e. level with
+  the control (p=0.9692), despite raising f2>=0.9 occupancy to 18.3%.
+
+Arms (2, identical NSGA-II core, equal budget):
+  1. nsga2_rover          rover-aware control
+  2. nsga2_rover_strat    + f2-stratified initialization
+
+Seeds                 : 11, 12, 13 (paired - common random numbers)
+Evaluator calls / run : 600 (exact: population 25 + 23 generations x 25)
+Total evaluator calls : 3,600
+HV checkpoints        : 150 / 300 / 450 / 600, obtained by replaying each
+                        run's recorded history in original order through a
+                        fresh ParetoArchive (protocol Section 10). This
+                        costs ZERO additional evaluator calls.
+Local search          : DISABLED
+Scoring               : official combine_scores, reference [1.2, 1.4].
+
+Budgets are only ever compared within an experiment. Pilot B's 600-call
+results are not comparable with Pilot A's 250 or the ablation's 150.
