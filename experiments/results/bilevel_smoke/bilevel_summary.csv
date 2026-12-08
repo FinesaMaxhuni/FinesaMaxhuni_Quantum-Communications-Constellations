@@ -1,0 +1,2 @@
+seed,tag,grid,n_exact,n_outer,n_screened,n_phase_solved,n_inner_fast,n_inner_exact,n_official,n_feasible,n_infeasible,n_accepted,archive_size,surrogate_hv,best_f1,best_f2,elapsed_seconds,archive_path
+99,smoke,6,3,76,76,62,2232,634,0,137,0,79,17,0.5742244980,0.7487077856,0.0967062087,55.57,experiments/results/bilevel_smoke\smoke_seed99_20261208T203944_archive.csv

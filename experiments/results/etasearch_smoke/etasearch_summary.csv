@@ -1,0 +1,2 @@
+seed,tag,n_eta,max_builds,n_builds,n_surrogate,n_official,n_confirm_calls,n_confirm_rejected,n_generated,n_feasible,n_infeasible,n_accepted,archive_size,hypervolume,official_score,best_f1,best_f2,elapsed_seconds,archive_path
+99,smoke,6,150,150,900,88,88,0,150,884,16,350,88,0.6059551883,-6059.5519,0.7364897962,0.0004466636,141.09,experiments/results/etasearch_smoke\smoke_seed99_20261208T191937_archive.csv

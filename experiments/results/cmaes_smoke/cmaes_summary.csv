@@ -1,0 +1,2 @@
+seed,tag,niches,niches_improved,screened,phase_solved,inner_fast,inner_exact,archive_size,points_added,surrogate_hv,best_f1,elapsed_seconds,path
+99,smoke,3,0,460,41,1025,328,3,19,0.5086023009,0.7255160260,58.9,experiments/results/cmaes_smoke\smoke_seed99_20261208T210954_archive.csv
