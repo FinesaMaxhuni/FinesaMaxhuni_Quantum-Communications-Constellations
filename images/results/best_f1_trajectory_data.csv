@@ -1,0 +1,11 @@
+stage,stage_best_f1,running_best_f1
+NSGA-II ablation,0.74985458,0.74985458
+Pilot A,0.75224594,0.74985458
+Pilot B,0.74470400,0.74470400
+rover optimization,0.73410769,0.73410769
+steady-state,0.72571829,0.72571829
+eta search,0.72170252,0.72170252
+screened bilevel,0.72170252,0.72170252
+CMA-ES niches,0.72107740,0.72107740
+slab targeting,0.72044400,0.72044400
+structure discovery,0.72040474,0.72040474

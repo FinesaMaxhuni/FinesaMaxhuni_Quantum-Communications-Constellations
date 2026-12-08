@@ -1,0 +1,9 @@
+stage,official_hv
+1 · rover optimization + steady-state,0.6345297
+2 · + eta search,0.6347236
+3 · + bilevel phase,0.6347236
+4 · + screened bilevel,0.6347236
+5 · + CMA-ES niches,0.6348067
+6 · + slab targeting & restarts,0.6351185
+7 · + cold/warm study,0.6352243
+8 · + structure discovery,0.6353598
