@@ -1,0 +1,4 @@
+seed,tag,n_eta,max_builds,n_builds,n_surrogate,n_official,n_confirm_calls,n_confirm_rejected,n_generated,n_feasible,n_infeasible,n_accepted,archive_size,hypervolume,official_score,best_f1,best_f2,elapsed_seconds,archive_path
+12,etasearch,6,100000,8870,52470,0,0,0,8720,51895,575,2504,1669,0.6349785139,-6349.7851,0.7217025161,0.0002093906,2250.11,experiments/results/etasearch\etasearch_seed12_20261208T192241_archive.csv
+11,etasearch,6,100000,8880,52530,0,0,0,8730,52046,484,2576,1666,0.6349508700,-6349.5087,0.7217025161,0.0002210236,2250.21,experiments/results/etasearch\etasearch_seed11_20261208T192241_archive.csv
+13,etasearch,6,100000,8874,52494,0,0,0,8724,52042,452,2639,1815,0.6349681712,-6349.6817,0.7217025161,0.0002217972,2250.16,experiments/results/etasearch\etasearch_seed13_20261208T192241_archive.csv
