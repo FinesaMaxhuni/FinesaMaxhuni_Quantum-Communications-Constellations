@@ -1,0 +1,6 @@
+seed,tag,sigma0,niches,niches_improved,screened,phase_solved,inner_fast,inner_exact,archive_size,points_added,surrogate_hv,best_f1,elapsed_seconds,path
+25,slab,0.04,4,2,2452,421,10525,3362,4,28,0.5532138443,0.7286460406,782.4,experiments/results/cmaes_slab\slab_seed25_20261208T215053_archive.csv
+23,slab,0.04,4,1,2060,455,11375,3634,4,27,0.5016317174,0.7282546777,792.6,experiments/results/cmaes_slab\slab_seed23_20261208T215103_archive.csv
+21,slab,0.04,4,2,720,526,13150,4202,4,23,0.4659170120,0.7204440035,794.9,experiments/results/cmaes_slab\slab_seed21_20261208T215106_archive.csv
+24,slab,0.04,4,1,620,508,12700,4046,3,23,0.4424434252,0.7248873765,807.5,experiments/results/cmaes_slab\slab_seed24_20261208T215118_archive.csv
+22,slab,0.04,4,1,880,588,14700,4704,4,24,0.5351003711,0.7241952969,813.7,experiments/results/cmaes_slab\slab_seed22_20261208T215124_archive.csv

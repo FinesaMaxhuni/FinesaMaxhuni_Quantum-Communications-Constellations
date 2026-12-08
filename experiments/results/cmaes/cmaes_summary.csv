@@ -1,0 +1,4 @@
+seed,tag,sigma0,niches,niches_improved,screened,phase_solved,inner_fast,inner_exact,archive_size,points_added,surrogate_hv,best_f1,elapsed_seconds,path
+12,cmaes,0.03,14,0,4480,327,8175,2616,14,95,0.6206758883,0.7221866018,640.3,experiments/results/cmaes\cmaes_seed12_20261208T212056_archive.csv
+13,cmaes,0.03,14,0,4610,319,7975,2552,14,92,0.6202066632,0.7223452134,641.7,experiments/results/cmaes\cmaes_seed13_20261208T212058_archive.csv
+11,cmaes,0.03,14,3,5010,286,7150,2288,14,86,0.6216831098,0.7210773993,645.7,experiments/results/cmaes\cmaes_seed11_20261208T212102_archive.csv
